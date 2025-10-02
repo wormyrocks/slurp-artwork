@@ -1,0 +1,26 @@
+{
+    "$schema": "https://go.kicad.org/api/schemas/v1",
+    "identifier": "com.gitlab.kicad.kicad-python.slurp-artwork",
+    "name": "Slurp Artwork",
+    "description": "Remove proprietary artwork from open-source KiCad board files",
+    "runtime": {
+        "type": "python",
+        "min_version": "3.9"
+    },
+    "actions": [
+        {
+            "identifier": "slurp-artwork",
+            "name": "Slurp Artwork",
+            "description": "Moves all objects with reference designator G* into private footprint library.",
+            "show-button": true,
+            "scopes": [
+                "pcb"
+            ],
+            "entrypoint": "slurp_artwork.py",
+            "icons-light": [
+                "icon.png"
+            ]
+        }
+    ]
+}
+
