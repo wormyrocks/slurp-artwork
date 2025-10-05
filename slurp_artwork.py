@@ -2,7 +2,6 @@
 
 from kipy import KiCad
 from kipy.board import Board
-from pathlib import Path
 import argparse
 import os,sys
 
@@ -25,13 +24,14 @@ if os.path.isfile(config_file):
 if not os.path.isabs(output_dir):
     output_dir = os.path.normpath(os.path.join(project_path, output_dir))
 
-library_path = os.path.join(output_dir, f"{project_name}.pretty")
+library_name = f"{project_name}.pretty"
+library_path = os.path.join(output_dir, library_name)
 
 print(f"Project name: {project_name}")
 print(f"Config file: {config_file}")
 print(f"Output dir: {output_dir}")
 print(f"Library path: {library_path}")
-library_path.mkdir(exist_ok=True, parents=True)
+os.makedirs(library_path, exist_ok=True)
 
 def is_artwork(f):
     return f.reference_field.text.value[0] == 'G'
@@ -82,7 +82,7 @@ def main():
             board.add_to_selection(fp)
             fp_name = fp.value_field.text.value
             fpt = board.get_selection_as_string()
-            fout = library_path / f"{fp_name}.kicad_mod"
+            fout = os.path.join(library_path, f"{fp_name}.kicad_mod")
             with open (fout, "w") as file:
                 file.write(fpt)
             print(f"Saved to {fout}.")
